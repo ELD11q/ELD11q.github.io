@@ -40,7 +40,7 @@
     // leave room for the moon on wide screens
     let cx = W / 2, maxW = W * 0.9;
     const mo = $('.moon');
-    if (mo && W > 900) {
+    if (mo) {
       const mr = mo.getBoundingClientRect(), pad = 20 + mr.width * 0.6;
       const L = rtl ? mr.right - cr.left + pad : 40, Rr = rtl ? W - 40 : mr.left - cr.left - pad;
       cx = (L + Rr) / 2; maxW = Rr - L;
@@ -180,6 +180,11 @@
   /* ---------- hero parallax out ---------- */
   gsap.to('.hero__body', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
   gsap.to('.hero__canvas', { yPercent: 25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
+  // the lunar ground sinks slowly and the astronaut drifts up and away: depth on scroll
+  gsap.to('.hero__land img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
+  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8, onUpdate: (st) => { const a = $('.moon.astro img'); if (a) gsap.set(a, { y: -st.progress * 220, rotate: st.progress * 18 }); } });
+  gsap.fromTo('.contact__land img', { yPercent: 8, scale: 1.08 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
+  gsap.from('.contact__astro', { x: rtl ? -160 : 160, y: 80, rotate: 25, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 60%' } });
 
   /* ---------- word reveals ---------- */
   $$('.reveal-words').forEach((el) => {
@@ -359,8 +364,9 @@
     // a moon that floats in the hero and leans with the phone
     const hero = $('.hero');
     if (hero) {
-      const m = document.createElement('div'); m.className = 'moon'; m.setAttribute('aria-hidden', 'true');
-      m.innerHTML = '<div class="moon__orbit"><i></i></div><div class="moon__body"></div>';
+      // an astronaut rendered in Blender (blender/astronaut.py) floats where the moon used to be
+      const m = document.createElement('div'); m.className = 'moon astro'; m.setAttribute('aria-hidden', 'true');
+      m.innerHTML = '<img src="img/3d/astronaut-float.webp" alt="">';
       hero.insertBefore(m, hero.firstChild.nextSibling);
       const lean = () => { m.style.translate = `${tilt.x * 18}px ${tilt.y * 18}px`; requestAnimationFrame(lean); };
       lean();
