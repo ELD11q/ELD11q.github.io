@@ -434,7 +434,7 @@ html[dir=rtl] .hire__steps li{padding:26px 0 0 22px}
 .hero__land::after{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(5,8,7,.78) 0%,rgba(5,8,7,.4) 40%,rgba(5,8,7,0) 70%),
   linear-gradient(180deg,var(--bg) 0%,rgba(5,8,7,0) 18%,rgba(5,8,7,0) 84%,var(--bg) 100%)}
-html[dir=rtl] .hero__land img{scale:-1 1}
+
 html[dir=rtl] .hero__land::after{background:
   linear-gradient(270deg,rgba(5,8,7,.78) 0%,rgba(5,8,7,.4) 40%,rgba(5,8,7,0) 70%),
   linear-gradient(180deg,var(--bg) 0%,rgba(5,8,7,0) 18%,rgba(5,8,7,0) 84%,var(--bg) 100%)}
@@ -463,7 +463,7 @@ html:not([lang=ar]) h2{font-family:"Bricolage Grotesque",var(--sans);font-weight
 }
 .moon.astro{animation:drift 11s ease-in-out infinite}
 .moon.astro img{filter:drop-shadow(0 40px 70px rgba(0,0,0,.75))}
-html[dir=rtl] .moon.astro img{scale:-1 1}
+
 .contact__astro{scale:1 1;width:clamp(160px,26vw,420px);bottom:110px;inset-inline-end:var(--pad)}
 html[dir=rtl] .contact__astro{scale:-1 1}
 @media(max-width:900px){.moon.astro{top:clamp(200px,26vh,260px);width:clamp(170px,52vw,280px);inset-inline-end:-6vw}.contact__astro{width:200px}}

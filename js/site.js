@@ -184,6 +184,8 @@
   gsap.to('.hero__body', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
   gsap.to('.hero__canvas', { yPercent: 25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
   // the lunar ground sinks slowly and the astronaut drifts up and away: depth on scroll
+  // mirror through GSAP (a CSS `scale:-1 1` gets read as scale(-1) and turns the image upside down)
+  if (rtl) gsap.set('.hero__land img, .moon.astro img', { scaleX: -1 });
   gsap.to('.hero__land img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
   ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8, onUpdate: (st) => { const a = $('.moon.astro img'); if (a) gsap.set(a, { y: -st.progress * 260, x: (rtl ? -1 : 1) * st.progress * 120, rotate: st.progress * -10 }); } });
   gsap.fromTo('.contact__land img', { yPercent: 8, scale: 1.08 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
@@ -369,6 +371,7 @@
       const m = document.createElement('div'); m.className = 'moon astro'; m.setAttribute('aria-hidden', 'true');
       m.innerHTML = '<img src="img/3d/astronaut.webp" alt="">';
       hero.insertBefore(m, hero.querySelector('.hero__glow'));
+      if (rtl && window.gsap) gsap.set(m.firstChild, { scaleX: -1 });
       const lean = () => { m.style.translate = `${tilt.x * 22}px ${tilt.y * 22}px`; requestAnimationFrame(lean); };
       lean();
     }
