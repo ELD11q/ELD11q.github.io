@@ -136,7 +136,10 @@
     const tl = gsap.timeline();
     tl.to('.loader', { yPercent: -100, duration: reduce ? 0.01 : 1, ease: 'expo.inOut' })
       .set('.loader', { display: 'none' })
-      .from('.hero__title .word', { yPercent: 110, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, '-=0.35')
+      // camera push: the moon surface settles in, the astronaut drifts into frame
+      .fromTo('.hero__land', { scale: 1.22, filter: 'brightness(0.15) blur(6px)' }, { scale: 1, filter: 'brightness(1) blur(0px)', duration: reduce ? 0.01 : 3.2, ease: 'power2.out', clearProps: 'filter' }, '-=0.3')
+      .fromTo('.moon.astro', { xPercent: rtl ? -35 : 35, yPercent: 12, rotate: rtl ? -14 : 14, opacity: 0, filter: 'blur(14px)' }, { xPercent: 0, yPercent: 0, rotate: 0, opacity: 1, filter: 'blur(0px)', duration: reduce ? 0.01 : 2.8, ease: 'power3.out', clearProps: 'filter' }, '<0.25')
+      .from('.hero__title .word', { yPercent: 110, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, '<0.5')
       .from('.hero__top .tag, .hero__side > *', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, '-=0.8')
       .from('.nav', { y: -30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.8');
     roles();

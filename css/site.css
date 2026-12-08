@@ -543,3 +543,8 @@ html:not([lang=ar]) .contact__track span:nth-of-type(2){font-family:var(--serif)
   .proj::before{background:linear-gradient(90deg,rgba(4,5,7,.6) 0%,rgba(4,5,7,.35) 40%,transparent 65%),linear-gradient(0deg,rgba(4,5,7,.8) 0%,transparent 40%)}
   html[dir=rtl] .proj::before{background:linear-gradient(270deg,rgba(4,5,7,.6) 0%,rgba(4,5,7,.35) 40%,transparent 65%),linear-gradient(0deg,rgba(4,5,7,.8) 0%,transparent 40%)}
 }
+@media(max-width:900px){
+  .hero__land img{filter:saturate(.9) contrast(1.05) brightness(.78)}
+  .hero__land::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(4,5,7,.55) 62%,rgba(4,5,7,.82) 100%)}
+  .hero__side p,.hero__side .roles{text-shadow:0 1px 14px rgba(0,0,0,.85)}
+}
