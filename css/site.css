@@ -454,3 +454,16 @@ html:not([lang=ar]) h2{font-family:"Bricolage Grotesque",var(--sans);font-weight
 .contact__astro{scale:-1 1}html[dir=rtl] .contact__astro{scale:1 1}
 @media(max-width:900px){.contact__astro{position:relative;inset:auto;display:block;margin:30px auto 0;bottom:auto;width:150px}.moon.astro{top:clamp(230px,30vh,290px);bottom:auto;width:clamp(96px,26vw,150px)}}
 @media(prefers-reduced-motion:reduce){.moon.astro,.contact__astro{animation:none}}
+
+/* photoreal astronaut (replaces the Blender one) and a reel-style layout: words left, astronaut right */
+@media(min-width:901px){
+  .hero__body{grid-template-columns:minmax(0,62%);gap:28px}
+  .hero__side{max-width:520px}
+  .moon.astro{width:min(46vw,760px);top:50%;inset-inline-end:-3vw;margin-top:calc(min(46vw,760px) * -.46)}
+}
+.moon.astro{animation:drift 11s ease-in-out infinite}
+.moon.astro img{filter:drop-shadow(0 40px 70px rgba(0,0,0,.75))}
+html[dir=rtl] .moon.astro img{scale:-1 1}
+.contact__astro{scale:1 1;width:clamp(160px,26vw,420px);bottom:110px;inset-inline-end:var(--pad)}
+html[dir=rtl] .contact__astro{scale:-1 1}
+@media(max-width:900px){.moon.astro{top:clamp(200px,26vh,260px);width:clamp(170px,52vw,280px);inset-inline-end:-6vw}.contact__astro{width:200px}}

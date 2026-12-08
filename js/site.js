@@ -182,7 +182,7 @@
   gsap.to('.hero__canvas', { yPercent: 25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
   // the lunar ground sinks slowly and the astronaut drifts up and away: depth on scroll
   gsap.to('.hero__land img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
-  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8, onUpdate: (st) => { const a = $('.moon.astro img'); if (a) gsap.set(a, { y: -st.progress * 220, rotate: st.progress * 18 }); } });
+  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8, onUpdate: (st) => { const a = $('.moon.astro img'); if (a) gsap.set(a, { y: -st.progress * 260, x: (rtl ? -1 : 1) * st.progress * 120, rotate: st.progress * -10 }); } });
   gsap.fromTo('.contact__land img', { yPercent: 8, scale: 1.08 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
 
   /* ---------- word reveals ---------- */
@@ -359,6 +359,16 @@
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+
+    // a photoreal astronaut drifts beside the headline and leans with the phone
+    const hero = $('.hero');
+    if (hero) {
+      const m = document.createElement('div'); m.className = 'moon astro'; m.setAttribute('aria-hidden', 'true');
+      m.innerHTML = '<img src="img/3d/astronaut.webp" alt="">';
+      hero.insertBefore(m, hero.querySelector('.hero__glow'));
+      const lean = () => { m.style.translate = `${tilt.x * 22}px ${tilt.y * 22}px`; requestAnimationFrame(lean); };
+      lean();
+    }
 
   })();
 
