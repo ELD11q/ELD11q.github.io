@@ -559,3 +559,16 @@ html:not([lang=ar]) .contact__track span:nth-of-type(2){font-family:var(--serif)
 }
 
 .hire-paused [data-pause]{display:none!important}
+
+/* the travelling astronaut beside the projects */
+.guide{position:fixed;z-index:40;pointer-events:none;top:calc(96px + 3vh);inset-inline-end:max(2vw,calc(var(--pad) + 8px));height:calc((100svh - 140px) * .5);aspect-ratio:3/5}
+.guide__flip,.guide__float{position:absolute;inset:0}
+.guide__float{animation:guideFloat 7s ease-in-out infinite}
+.guide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+@keyframes guideFloat{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -16px;rotate:3deg}}
+@media(max-height:820px) and (min-width:901px){.proj>.proj__media{width:min(100%,420px)}}
+.proj__guide{display:none}
+@media(max-width:900px){
+  .proj__guide{display:block;position:absolute;z-index:3;top:8px;inset-inline-end:4%;height:min(52vw,230px);width:auto;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
+}
+@media(prefers-reduced-motion:reduce){.guide__float{animation:none}}

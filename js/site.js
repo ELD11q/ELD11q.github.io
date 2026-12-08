@@ -211,6 +211,48 @@
   $$('.marquee__row').forEach((r, i) => marquee(r, i ? 32 : 40));
   marquee($('.contact__big'), 26);
 
+  /* ---------- the astronaut travels with the projects and changes kit for each one ---------- */
+  (() => {
+    const cards = $$('.proj'); if (!cards.length) return;
+    const key = (c) => ((c.querySelector('.proj__art') || {}).getAttribute?.('src') || '').match(/art\/(\w+)\.webp/)?.[1];
+    const src = (k) => `img/3d/guide-${k}.webp`;
+    const gm = gsap.matchMedia();
+    // desktop: one astronaut flies beside the stacked cards; each new mission he leaves and comes back in that project's kit
+    gm.add('(min-width: 901px)', () => {
+      const g = document.createElement('div'); g.className = 'guide'; g.setAttribute('aria-hidden', 'true');
+      g.innerHTML = '<div class="guide__flip"><div class="guide__float"></div></div>';
+      document.body.appendChild(g);
+      const flip = g.firstChild, box = flip.firstChild;
+      if (rtl) gsap.set(flip, { scaleX: -1 });
+      const imgs = cards.map((c) => { const i = new Image(); i.src = src(key(c)); i.alt = ''; i.decoding = 'async'; box.appendChild(i); return i; });
+      gsap.set(imgs, { autoAlpha: 0 });
+      let cur = -1;
+      const show = (n) => {
+        if (n === cur) return;
+        const prev = imgs[cur], next = imgs[n], down = n > cur; cur = n;
+        if (prev) gsap.to(prev, { xPercent: 60, yPercent: down ? -45 : 45, rotate: down ? 24 : -24, scale: 0.7, autoAlpha: 0, filter: 'blur(10px)', duration: reduce ? 0.01 : 0.75, ease: 'power3.in', overwrite: true });
+        if (next) gsap.fromTo(next, { xPercent: 70, yPercent: down ? 55 : -55, rotate: down ? -20 : 20, scale: 0.75, autoAlpha: 0, filter: 'blur(12px)' },
+          { xPercent: 0, yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: reduce ? 0.01 : 1.1, delay: prev ? 0.35 : 0, ease: 'expo.out', overwrite: true });
+      };
+      const hide = () => { if (cur < 0) return; gsap.to(imgs[cur], { xPercent: 60, autoAlpha: 0, duration: 0.5, ease: 'power2.in', overwrite: true }); cur = -1; };
+      cards.forEach((c, i) => ScrollTrigger.create({ trigger: c, start: 'top 62%', onEnter: () => show(i), onLeaveBack: () => (i ? show(i - 1) : hide()) }));
+      ScrollTrigger.create({ trigger: cards[cards.length - 1], start: 'bottom 40%', onEnter: hide, onLeaveBack: () => show(cards.length - 1) });
+      // he also drifts a little with the scroll itself
+      gsap.fromTo(box, { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: '#work', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+      return () => g.remove();
+    });
+    // phones: each card gets its own astronaut over the key art, who flies in as the card arrives
+    gm.add('(max-width: 900px)', () => {
+      const added = cards.map((c) => {
+        const i = new Image(); i.className = 'proj__guide'; i.src = src(key(c)); i.alt = ''; i.loading = 'lazy'; i.setAttribute('aria-hidden', 'true');
+        c.appendChild(i); if (rtl) gsap.set(i, { scaleX: -1 });
+        gsap.from(i, { xPercent: 50, yPercent: 30, rotate: 14, autoAlpha: 0, duration: reduce ? 0.01 : 1.1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%' } });
+        return i;
+      });
+      return () => added.forEach((i) => i.remove());
+    });
+  })();
+
   /* ---------- project cards stack and shrink ---------- */
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
