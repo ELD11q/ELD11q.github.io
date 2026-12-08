@@ -184,7 +184,6 @@
   gsap.to('.hero__land img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
   ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8, onUpdate: (st) => { const a = $('.moon.astro img'); if (a) gsap.set(a, { y: -st.progress * 220, rotate: st.progress * 18 }); } });
   gsap.fromTo('.contact__land img', { yPercent: 8, scale: 1.08 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
-  gsap.from('.contact__astro', { x: rtl ? -160 : 160, y: 80, rotate: 25, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 60%' } });
 
   /* ---------- word reveals ---------- */
   $$('.reveal-words').forEach((el) => {
@@ -361,16 +360,6 @@
     };
     requestAnimationFrame(loop);
 
-    // a moon that floats in the hero and leans with the phone
-    const hero = $('.hero');
-    if (hero) {
-      // an astronaut rendered in Blender (blender/astronaut.py) floats where the moon used to be
-      const m = document.createElement('div'); m.className = 'moon astro'; m.setAttribute('aria-hidden', 'true');
-      m.innerHTML = '<img src="img/3d/astronaut-float.webp" alt="">';
-      hero.insertBefore(m, hero.firstChild.nextSibling);
-      const lean = () => { m.style.translate = `${tilt.x * 18}px ${tilt.y * 18}px`; requestAnimationFrame(lean); };
-      lean();
-    }
   })();
 
   /* ---------- 3D: things swing in from depth and lean toward the pointer or the phone's tilt ---------- */
