@@ -572,3 +572,7 @@ html:not([lang=ar]) .contact__track span:nth-of-type(2){font-family:var(--serif)
   .proj__guide{display:block;position:absolute;z-index:3;top:8px;inset-inline-end:4%;height:min(52vw,230px);width:auto;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
 }
 @media(prefers-reduced-motion:reduce){.guide__float{animation:none}}
+
+/* ===== 3D astronaut: one fixed WebGL canvas; the photo astronauts hide once it has loaded ===== */
+.astro3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:39;pointer-events:none;opacity:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+html.astro3d-on .moon.astro,html.astro3d-on .guide{display:none!important}
