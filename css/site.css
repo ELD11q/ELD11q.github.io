@@ -557,3 +557,5 @@ html:not([lang=ar]) .contact__track span:nth-of-type(2){font-family:var(--serif)
   html:not([lang=ar]) .hero__title{font-size:5.1vw}
   .moon.astro{inset-inline-end:-7vw}
 }
+
+.hire-paused [data-pause]{display:none!important}

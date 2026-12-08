@@ -3,6 +3,8 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGsap = typeof gsap !== 'undefined';
   const rtl = document.documentElement.dir === 'rtl';
+  // while the services section is paused, its links lead to the contact form instead
+  if (document.documentElement.classList.contains('hire-paused')) document.querySelectorAll('a[href="#hire"]').forEach((a) => { a.href = '#contact'; });
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
