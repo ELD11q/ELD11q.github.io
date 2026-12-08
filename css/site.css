@@ -548,3 +548,12 @@ html:not([lang=ar]) .contact__track span:nth-of-type(2){font-family:var(--serif)
   .hero__land::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(4,5,7,.55) 62%,rgba(4,5,7,.82) 100%)}
   .hero__side p,.hero__side .roles{text-shadow:0 1px 14px rgba(0,0,0,.85)}
 }
+/* desktop: keep the headline inside its column so it never runs under the astronaut */
+@media(min-width:901px){
+  html:not([lang=ar]) .hero__title{font-size:clamp(46px,5.6vw,112px)}
+  html[lang=ar] .hero__title{font-size:clamp(40px,4.8vw,92px)}
+}
+@media(min-width:901px) and (max-width:1180px){
+  html:not([lang=ar]) .hero__title{font-size:5.1vw}
+  .moon.astro{inset-inline-end:-7vw}
+}
