@@ -439,7 +439,7 @@ html[dir=rtl] .hero__land::after{background:
   linear-gradient(270deg,rgba(5,8,7,.78) 0%,rgba(5,8,7,.4) 40%,rgba(5,8,7,0) 70%),
   linear-gradient(180deg,var(--bg) 0%,rgba(5,8,7,0) 18%,rgba(5,8,7,0) 84%,var(--bg) 100%)}
 .hero__glow{opacity:.45}
-.moon.astro{width:clamp(130px,15vw,240px);aspect-ratio:auto;top:clamp(120px,15vh,140px);inset-inline-end:calc(var(--pad) + 3vw);animation:drift 9s ease-in-out infinite;z-index:1}
+.moon.astro{width:clamp(120px,13vw,210px);aspect-ratio:auto;top:clamp(135px,17vh,160px);inset-inline-end:calc(var(--pad) + 3vw);animation:drift 9s ease-in-out infinite;z-index:1}
 .moon.astro img{width:100%;height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(94,234,212,.12))}
 @keyframes drift{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -22px;rotate:4deg}}
 html:not([lang=ar]) .hero__title{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.86;font-size:clamp(42px,6.8vw,118px)}
