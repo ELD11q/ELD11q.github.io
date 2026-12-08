@@ -210,7 +210,7 @@
     const cards = $$('.proj');
     cards.forEach((c, i) => {
       if (i === cards.length - 1) return;
-      gsap.to(c, { scale: 0.9, opacity: 0.35, filter: 'blur(2px)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 96px', scrub: 0.6 } });
+      gsap.to(c, { scale: 0.9, filter: 'blur(2px) brightness(0.35)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 96px', scrub: 0.6 } });
     });
     // awards: sideways scroll while pinned
     const track = $('.awards__track');
