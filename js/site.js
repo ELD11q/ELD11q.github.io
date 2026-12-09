@@ -38,7 +38,7 @@
     const bot = w0.getBoundingClientRect().top - cr.top - 6;
     const band = Math.max(40, bot - top);
     let fs = band * (rtl ? 0.7 : 0.78);
-    o.font = rtl ? `800 ${fs}px "Alexandria", sans-serif` : `600 ${fs}px "Instrument Sans", sans-serif`;
+    o.font = rtl ? `800 ${fs}px "Alexandria", sans-serif` : `700 ${fs}px "Unbounded", sans-serif`;
     // leave room for the moon on wide screens
     let cx = W / 2, maxW = W * 0.9;
     const mo = $('.moon');
@@ -49,7 +49,7 @@
     }
     const mw = o.measureText(word).width;
     if (mw > maxW) fs *= maxW / mw;
-    o.font = rtl ? `800 ${fs}px "Alexandria", sans-serif` : `600 ${fs}px "Instrument Sans", sans-serif`;
+    o.font = rtl ? `800 ${fs}px "Alexandria", sans-serif` : `700 ${fs}px "Unbounded", sans-serif`;
     o.direction = rtl ? 'rtl' : 'ltr';
     o.textAlign = 'center'; o.textBaseline = 'middle';
     o.fillStyle = '#fff';
@@ -128,7 +128,7 @@
   const count = setInterval(() => {
     n = Math.min(100, n + Math.ceil(Math.random() * 9));
     num.textContent = n; arc.style.strokeDashoffset = 339.3 * (1 - n / 100);
-    if (n >= 100) { clearInterval(count); fontsReady.then(() => Promise.all([document.fonts && document.fonts.load(rtl ? '800 60px "Alexandria"' : '600 60px "Instrument Sans"', rtl ? 'أحمد' : 'AHMED')]).catch(() => {})).then(start); }
+    if (n >= 100) { clearInterval(count); fontsReady.then(() => Promise.all([document.fonts && document.fonts.load(rtl ? '800 60px "Alexandria"' : '700 60px "Unbounded"', rtl ? 'أحمد' : 'AHMED')]).catch(() => {})).then(start); }
   }, reduce ? 5 : 45);
 
   function start() {
@@ -297,7 +297,7 @@
 
   /* ---------- cards rise in ---------- */
   gsap.from('.card', { y: 60, opacity: 0, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.cards', start: 'top 80%' } });
-  gsap.from('.soft__item', { y: 50, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '.soft', start: 'top 80%' } });
+  if ($('.soft')) gsap.from('.soft__item', { y: 50, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '.soft', start: 'top 80%' } });
   gsap.from('.award', { y: 40, opacity: 0, duration: 0.8, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: '.awards', start: 'top 70%' } });
 
   /* ---------- timeline draws itself ---------- */

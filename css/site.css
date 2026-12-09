@@ -2,7 +2,7 @@
   --bg:#050807; --bg2:#0b110f; --line:rgba(236,235,228,.1); --ink:#ecebe4; --mute:#9aa29c;
   --moon:#e9f5ec; --acc:#5eead4; --acc2:#a3e635; --gold:#f5c26b;
   --pad:clamp(20px,4vw,64px);
-  --sans:"Instrument Sans",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"DM Mono",ui-monospace,monospace;
+  --sans:"Geist",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"Geist Mono",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -283,7 +283,7 @@ a.inline{color:var(--acc);border-bottom:1px solid currentColor}
 @media(max-width:600px){.do__list a{grid-template-columns:44px 1fr auto}}
 
 /* Arabic */
-html[lang=ar]{--sans:"IBM Plex Sans Arabic","Instrument Sans",system-ui,sans-serif;--disp:"Alexandria","IBM Plex Sans Arabic",sans-serif;--serif:"Reem Kufi","Instrument Serif",serif}
+html[lang=ar]{--sans:"IBM Plex Sans Arabic","Geist",system-ui,sans-serif;--disp:"Alexandria","IBM Plex Sans Arabic",sans-serif;--serif:"Reem Kufi","Instrument Serif",serif}
 html[lang=ar] body{font-size:17px;line-height:1.75}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .do__list b,html[lang=ar] .num__v,html[lang=ar] .contact__track,html[lang=ar] .marquee__row--words span{font-family:var(--disp);letter-spacing:0!important}
 html[lang=ar] *{letter-spacing:0}
@@ -442,10 +442,10 @@ html[dir=rtl] .hero__land::after{background:
 .moon.astro{width:clamp(120px,13vw,210px);aspect-ratio:auto;top:clamp(135px,17vh,160px);inset-inline-end:calc(var(--pad) + 3vw);animation:drift 9s ease-in-out infinite;z-index:1}
 .moon.astro img{width:100%;height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(94,234,212,.12))}
 @keyframes drift{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -22px;rotate:4deg}}
-html:not([lang=ar]) .hero__title{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.86;font-size:clamp(42px,6.8vw,118px)}
+html:not([lang=ar]) .hero__title{font-family:"Unbounded",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.86;font-size:clamp(42px,6.8vw,118px)}
 html:not([lang=ar]) .hero__title .word{color:#f3e7cc;text-shadow:0 2px 30px rgba(0,0,0,.5)}
 html:not([lang=ar]) .hero__title em{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--acc)}
-html:not([lang=ar]) h2{font-family:"Bricolage Grotesque",var(--sans);font-weight:600;letter-spacing:-.035em}
+html:not([lang=ar]) h2{font-family:"Unbounded",var(--sans);font-weight:600;letter-spacing:-.035em}
 .contact__land{position:absolute;inset:0;z-index:0;pointer-events:none}
 .contact__land img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:.85}
 .contact__land::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,8,7,.55) 40%,rgba(5,8,7,.25) 75%,rgba(5,8,7,.85) 100%)}
@@ -481,7 +481,7 @@ body::before{background:radial-gradient(40% 35% at 25% 20%,rgba(94,234,212,.07),
 
 /* headings: heavy cream caps, like a film title */
 .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.14em;font-size:12.5px}
-html:not([lang=ar]) h2{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.9;color:var(--cream);font-size:clamp(40px,6.2vw,100px);max-width:15ch}
+html:not([lang=ar]) h2{font-family:"Unbounded",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.9;color:var(--cream);font-size:clamp(40px,6.2vw,100px);max-width:15ch}
 html:not([lang=ar]) h2 em{text-transform:none;font-weight:400;letter-spacing:-.01em;color:var(--acc)}
 html[lang=ar] h2{color:var(--cream)}
 .sec-sub{color:#b6bbbf}
@@ -496,7 +496,7 @@ html[lang=ar] h2{color:var(--cream)}
 .proj>.proj__media{z-index:2;grid-column:2;grid-row:2;width:min(100%,500px);justify-self:end;border-color:rgba(243,231,204,.16);
   box-shadow:0 30px 80px -10px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);transform:perspective(1200px) rotateY(-6deg);transform-origin:right center}
 html[dir=rtl] .proj>.proj__media{transform:perspective(1200px) rotateY(6deg);transform-origin:left center}
-html:not([lang=ar]) .proj h3{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--cream);font-size:clamp(44px,6vw,96px)}
+html:not([lang=ar]) .proj h3{font-family:"Unbounded",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--cream);font-size:clamp(44px,6vw,96px)}
 .proj__n{font-size:13px;letter-spacing:.12em}
 .proj__n::before{content:"MISSION ";opacity:.75}
 html[lang=ar] .proj__n::before{content:"مهمة "}
@@ -514,25 +514,25 @@ html[lang=ar] .proj__n::before{content:"مهمة "}
 /* glass cards everywhere */
 .offer,.card,.app{background:linear-gradient(var(--glass),var(--glass)) padding-box,conic-gradient(from var(--ang),rgba(243,231,204,.08) 0 70%,var(--acc) 82%,rgba(243,231,204,.08) 94%) border-box;backdrop-filter:blur(14px)}
 .offer:nth-child(2){background:linear-gradient(160deg,rgba(18,30,38,.75),var(--glass) 70%) padding-box,conic-gradient(from var(--ang),rgba(243,231,204,.1) 0 70%,var(--gold) 82%,rgba(243,231,204,.1) 94%) border-box}
-html:not([lang=ar]) .offer h3,html:not([lang=ar]) .card h3,html:not([lang=ar]) .app h3,html:not([lang=ar]) .soft__item h3,html:not([lang=ar]) .timeline h3{font-family:"Bricolage Grotesque",var(--sans);font-weight:700;letter-spacing:-.025em;color:var(--cream)}
+html:not([lang=ar]) .offer h3,html:not([lang=ar]) .card h3,html:not([lang=ar]) .app h3,html:not([lang=ar]) .soft__item h3,html:not([lang=ar]) .timeline h3{font-family:"Unbounded",var(--sans);font-weight:700;letter-spacing:-.025em;color:var(--cream)}
 .soft__item{background:rgba(6,8,11,.86)}
 .soft__item::before{background:radial-gradient(320px circle at var(--mx,-100px) var(--my,-100px),rgba(233,184,114,.12),transparent 60%)}
 .soft__n,.hire__steps span{color:var(--gold)}
-.num__v{background:linear-gradient(180deg,var(--cream),#7d7564);-webkit-background-clip:text;background-clip:text;font-family:"Bricolage Grotesque",var(--sans);font-weight:800}
+.num__v{background:linear-gradient(180deg,var(--cream),#7d7564);-webkit-background-clip:text;background-clip:text;font-family:"Unbounded",var(--sans);font-weight:800}
 html[lang=ar] .num__v{font-family:var(--disp)}
 .timeline__line span{background:linear-gradient(var(--acc),var(--gold))}
 .award--gold{background:linear-gradient(160deg,#2b2012,#0a0806 70%) padding-box,conic-gradient(from var(--ang),rgba(233,184,114,.2) 0 70%,var(--gold) 82%,rgba(233,184,114,.2) 94%) border-box}
-html:not([lang=ar]) .award h3{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;letter-spacing:-.03em}
+html:not([lang=ar]) .award h3{font-family:"Unbounded",var(--sans);font-weight:800;letter-spacing:-.03em}
 .do__list a::before{background:var(--cream)}
-html:not([lang=ar]) .do__list b{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--cream)}
+html:not([lang=ar]) .do__list b{font-family:"Unbounded",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--cream)}
 .do__list a:hover b,.do__list a.is-live b{color:#0a0a0a}
 .do__list a:hover span,.do__list a.is-live span{color:#8a5a1a}
 .marquee__row--words .marquee__track span{-webkit-text-stroke:1px rgba(243,231,204,.4)}
-html:not([lang=ar]) .marquee__row--words .marquee__track span{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;text-transform:uppercase}
+html:not([lang=ar]) .marquee__row--words .marquee__track span{font-family:"Unbounded",var(--sans);font-weight:800;text-transform:uppercase}
 .pulse{background:var(--acc);box-shadow:0 0 0 0 rgba(94,234,212,.7)}
 
 /* contact: "let's create" on the moon */
-html:not([lang=ar]) .contact__track{font-family:"Bricolage Grotesque",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--cream)}
+html:not([lang=ar]) .contact__track{font-family:"Unbounded",var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--cream)}
 html:not([lang=ar]) .contact__track span:nth-of-type(2){font-family:var(--serif);font-weight:400;text-transform:none;color:var(--acc)}
 .contact__land img{opacity:1;object-position:50% 80%}
 .contact__land::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(4,5,7,.45) 30%,rgba(4,5,7,.15) 60%,rgba(4,5,7,.75) 100%)}
@@ -572,3 +572,10 @@ html:not([lang=ar]) .contact__track span:nth-of-type(2){font-family:var(--serif)
   .proj__guide{display:block;position:absolute;z-index:3;top:8px;inset-inline-end:4%;height:min(52vw,230px);width:auto;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
 }
 @media(prefers-reduced-motion:reduce){.guide__float{animation:none}}
+
+/* ===== type: Unbounded display (wide, space-age), Geist text and mono ===== */
+@media(min-width:901px){html:not([lang=ar]) .hero__title{font-size:clamp(40px,4.9vw,98px);letter-spacing:-.045em;line-height:.92}}
+@media(min-width:901px) and (max-width:1180px){html:not([lang=ar]) .hero__title{font-size:4.5vw}}
+@media(max-width:900px){html:not([lang=ar]) .hero__title{font-size:clamp(30px,9vw,60px);letter-spacing:-.04em;line-height:.95}}
+html:not([lang=ar]) h2,html:not([lang=ar]) .proj h3,html:not([lang=ar]) .contact__track,html:not([lang=ar]) .do__list b{letter-spacing:-.045em}
+html:not([lang=ar]) .hero__title em{letter-spacing:-.02em}
