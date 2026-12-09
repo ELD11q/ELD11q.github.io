@@ -38,18 +38,26 @@
     const bot = w0.getBoundingClientRect().top - cr.top - 6;
     const band = Math.max(40, bot - top);
     let fs = band * (rtl ? 0.7 : 0.78);
-    o.font = rtl ? `800 ${fs}px "Alexandria", sans-serif` : `700 ${fs}px "Unbounded", sans-serif`;
+    o.font = rtl ? `800 ${fs}px "Alexandria", sans-serif` : `600 ${fs}px "Geist", sans-serif`;
     // leave room for the moon on wide screens
-    let cx = W / 2, maxW = W * 0.9;
-    const mo = $('.moon');
-    if (mo) {
-      const mr = mo.getBoundingClientRect(), pad = 20 + mr.width * 0.6;
-      const L = rtl ? mr.right - cr.left + pad : 40, Rr = rtl ? W - 40 : mr.left - cr.left - pad;
-      cx = (L + Rr) / 2; maxW = Rr - L;
+    let cx = W / 2, maxW = W * 0.9, edgeX = null;
+    const mo = $('.moon'), ti = $('.hero__title');
+    if (W >= 901 && ti) {
+      // on wide screens the name sits right above the headline, clear of the astronaut
+      const tr = ti.getBoundingClientRect();
+      maxW = Math.min(tr.width, W * 0.38); edgeX = (rtl ? tr.right : tr.left) - cr.left;
+    } else if (mo) {
+      // on phones the astronaut sits beside the band, so the name may tuck a little under it
+      const small = W < 700, edge = small ? 20 : 40;
+      const mr = mo.getBoundingClientRect(), pad = small ? -mr.width * 0.12 : 20 + mr.width * 0.6;
+      const L = rtl ? mr.right - cr.left + pad : edge, Rr = rtl ? W - edge : mr.left - cr.left - pad;
+      if (Rr - L > W * 0.3) { cx = (L + Rr) / 2; maxW = Rr - L; }
     }
     const mw = o.measureText(word).width;
     if (mw > maxW) fs *= maxW / mw;
-    o.font = rtl ? `800 ${fs}px "Alexandria", sans-serif` : `700 ${fs}px "Unbounded", sans-serif`;
+    o.font = rtl ? `800 ${fs}px "Alexandria", sans-serif` : `600 ${fs}px "Geist", sans-serif`;
+    // line the name up with the headline's first letter
+    if (edgeX !== null) { const fw = o.measureText(word).width; cx = rtl ? edgeX - fw / 2 : edgeX + fw / 2; }
     o.direction = rtl ? 'rtl' : 'ltr';
     o.textAlign = 'center'; o.textBaseline = 'middle';
     o.fillStyle = '#fff';
@@ -90,7 +98,7 @@
       const gx = bandX + Math.sin(t / 2300) * bandW * 0.47, gy = bandY + Math.sin(t / 1300) * bandH * 0.45;
       ghost.x += (gx - ghost.x) * 0.08; ghost.y += (gy - ghost.y) * 0.08;
     }
-    const px = idle ? ghost.x : mouse.x, py = idle ? ghost.y : mouse.y, R = idle ? 70 : 120;
+    const px = idle ? ghost.x : mouse.x, py = idle ? ghost.y : mouse.y, R = idle ? Math.min(50, bandH * 0.45) : 120;
     for (let k = 0; k < steps; k++) for (const p of dots) {
       const live = el > p.d;
       const kk = live ? 0.06 : 0.004;
@@ -98,7 +106,7 @@
       const wy = live ? Math.sin(t / 600 + p.tx / 38) * 1.6 : 0;
       p.vx += (p.tx - p.x) * kk; p.vy += (p.ty + wy - p.y) * kk;
       const dx = p.x - px, dy = p.y - py, d2 = dx * dx + dy * dy;
-      if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * (idle ? 3 : 7); p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
+      if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * (idle ? 1.6 : 7); p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
       p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
     }
     for (const p of dots) {
@@ -128,10 +136,12 @@
   const count = setInterval(() => {
     n = Math.min(100, n + Math.ceil(Math.random() * 9));
     num.textContent = n; arc.style.strokeDashoffset = 339.3 * (1 - n / 100);
-    if (n >= 100) { clearInterval(count); fontsReady.then(() => Promise.all([document.fonts && document.fonts.load(rtl ? '800 60px "Alexandria"' : '700 60px "Unbounded"', rtl ? 'أحمد' : 'AHMED')]).catch(() => {})).then(start); }
+    if (n >= 100) { clearInterval(count); const fonts = fontsReady.then(() => document.fonts && document.fonts.load(rtl ? '800 60px "Alexandria"' : '600 60px "Geist"', rtl ? 'أحمد' : 'AHMED')).catch(() => {}); Promise.race([fonts, new Promise((r) => setTimeout(r, 2500))]).then(start); }
   }, reduce ? 5 : 45);
 
+  let started = false;
   function start() {
+    if (started) return; started = true;
     build(); startT = performance.now(); requestAnimationFrame(frame);
     document.body.classList.remove('is-loading');
     if (!hasGsap) { $('.loader').remove(); return; }
@@ -139,7 +149,7 @@
     tl.to('.loader', { yPercent: -100, duration: reduce ? 0.01 : 1, ease: 'expo.inOut' })
       .set('.loader', { display: 'none' })
       // camera push: the moon surface settles in, the astronaut drifts into frame
-      .fromTo('.hero__land', { scale: 1.22, filter: 'brightness(0.15) blur(6px)' }, { scale: 1, filter: 'brightness(1) blur(0px)', duration: reduce ? 0.01 : 3.2, ease: 'power2.out', clearProps: 'filter' }, '-=0.3')
+      .fromTo('.hero__land', { scale: 1.15, filter: 'brightness(0.55) blur(3px)' }, { scale: 1, filter: 'brightness(1) blur(0px)', duration: reduce ? 0.01 : 2.2, ease: 'power2.out', clearProps: 'filter' }, '-=0.3')
       .fromTo('.moon.astro', { xPercent: rtl ? -35 : 35, yPercent: 12, rotate: rtl ? -14 : 14, opacity: 0, filter: 'blur(14px)' }, { xPercent: 0, yPercent: 0, rotate: 0, opacity: 1, filter: 'blur(0px)', duration: reduce ? 0.01 : 2.8, ease: 'power3.out', clearProps: 'filter' }, '<0.25')
       .from('.hero__title .word', { yPercent: 110, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, '<0.5')
       .from('.hero__top .tag, .hero__side > *', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, '-=0.8')
@@ -259,7 +269,7 @@
     const cards = $$('.proj');
     cards.forEach((c, i) => {
       if (i === cards.length - 1) return;
-      gsap.to(c, { scale: 0.9, filter: 'blur(2px) brightness(0.35)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 96px', scrub: 0.6 } });
+      gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: 0.94, filter: 'brightness(0.6)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 45%', end: 'top 96px', scrub: 0.6 } });
     });
     // awards: sideways scroll while pinned
     const track = $('.awards__track');
