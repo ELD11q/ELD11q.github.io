@@ -296,7 +296,7 @@
     ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => scramble(el) });
     el.closest('a')?.addEventListener('pointerenter', () => scramble(el));
   });
-  gsap.from('.do__list li', { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.do__list', start: 'top 85%' } });
+  if ($('.do__list')) gsap.from('.do__list li', { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.do__list', start: 'top 85%' } });
 
   /* ---------- counters ---------- */
   $$('[data-count]').forEach((el) => {
@@ -441,7 +441,7 @@
     enter('.offer', { rotateY: rtl ? -22 : 22, y: 50, opacity: 0.2 });
     enter('.soft__item', { rotateY: rtl ? -30 : 30, opacity: 0.2 });
     enter('.timeline li', { rotateY: rtl ? 35 : -35, opacity: 0.1 });
-    enter('.num', { rotateX: 60, opacity: 0.1 });
+    if ($('.num')) enter('.num', { rotateX: 60, opacity: 0.1 });
     // lean toward the mouse
     const lean = (el, max) => {
       el.addEventListener('pointermove', (e) => {
