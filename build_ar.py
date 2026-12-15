@@ -242,6 +242,13 @@ AR.update({
     'WhatsApp for a quick reply, email for jobs.': 'واتساب للرد السريع، والإيميل للوظائف.',
 })
 
+AR.update({
+    'Fast websites and web apps, in Arabic and English.': 'مواقع وتطبيقات ويب سريعة، بالعربي والإنجليزي.',
+    'One page that turns visitors into orders.': 'صفحة وحدة تحوّل الزوار إلى طلبات.',
+    'A full site that people find on Google.': 'موقع كامل يلقاه الناس في قوقل.',
+    'Bookings, dashboards or an AI assistant.': 'حجوزات، لوحات تحكم، أو مساعد ذكاء اصطناعي.',
+})
+
 def tr_text(m):
     raw = m.group(1); t = raw.strip()
     if t in AR:
