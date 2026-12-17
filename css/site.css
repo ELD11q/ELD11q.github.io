@@ -154,7 +154,7 @@ h2{font-size:clamp(40px,6vw,96px);line-height:.95;font-weight:500;letter-spacing
 .more{padding:140px 0}
 .cards{padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1000px}
 .card{position:relative;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);display:grid;gap:10px;align-content:start;min-height:260px;
-  transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .4s;overflow:hidden}
+  transform-style:preserve-3d;transition:border-color .4s;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(94,234,212,.14),transparent 45%);opacity:0;transition:opacity .4s}
 .card:hover{border-color:rgba(94,234,212,.4)} .card:hover::after{opacity:1}
 .card__ic{display:flex;gap:10px;height:34px;align-items:center;margin-bottom:18px}
@@ -212,7 +212,7 @@ h2{font-size:clamp(40px,6vw,96px);line-height:.95;font-weight:500;letter-spacing
 .awards__head h2 em{color:var(--gold)}
 .awards__hint{color:var(--mute)}
 .awards__track{display:flex;gap:18px;padding-inline-end:var(--pad);will-change:transform}
-.award{flex:0 0 300px;height:380px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--ease),border-color .4s}
+.award{flex:0 0 300px;height:380px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;transition:border-color .4s}
 .award:hover{transform:translateY(-10px);border-color:rgba(94,234,212,.4)}
 .award span{color:var(--acc)}
 .award h3{font-size:42px;line-height:.95;letter-spacing:-.04em;font-weight:500}
@@ -403,7 +403,7 @@ html[lang=ar] .app h3{letter-spacing:0;font-family:var(--disp);font-weight:700;l
 .hire__grid{padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .offer{position:relative;display:grid;gap:14px;align-content:start;padding:30px;border-radius:24px;border:1px solid transparent;
   background:linear-gradient(var(--bg2),var(--bg2)) padding-box,conic-gradient(from var(--ang),rgba(255,255,255,.08) 0 70%,var(--acc) 82%,rgba(255,255,255,.08) 94%) border-box;
-  animation:spin 7s linear infinite;transition:transform .5s var(--ease);backface-visibility:hidden}
+  animation:spin 7s linear infinite;backface-visibility:hidden}
 .offer:nth-child(2){animation-delay:-3s;background:linear-gradient(160deg,#10241f,var(--bg2) 70%) padding-box,conic-gradient(from var(--ang),rgba(255,255,255,.1) 0 70%,var(--acc) 82%,rgba(255,255,255,.1) 94%) border-box}
 .offer:nth-child(3){animation-delay:-5s}
 .offer:hover{transform:translateY(-8px)}
@@ -489,7 +489,7 @@ html[lang=ar] h2{color:var(--cream)}
 /* projects: each one is a mission with its own key art */
 .proj{overflow:hidden;background:#05070a;border-color:rgba(243,231,204,.12);grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;align-items:end;
   box-shadow:0 -30px 60px -30px rgba(0,0,0,.9),0 40px 120px -40px rgba(0,0,0,.9)}
-.proj__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%;z-index:0;transform:scale(1.04);transition:transform 2.4s var(--ease),filter 1s;filter:saturate(.95)}
+.proj__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%;z-index:0;transform:scale(1.04);transition:transform 2.4s var(--ease);filter:saturate(.95)}
 .proj:hover .proj__art{transform:scale(1.09)}
 .proj::before{z-index:1;background:linear-gradient(90deg,rgba(4,5,7,.94) 0%,rgba(4,5,7,.78) 34%,rgba(4,5,7,.18) 62%,rgba(4,5,7,.35) 100%),linear-gradient(0deg,rgba(4,5,7,.85) 0%,transparent 45%)}
 .proj__info{z-index:2;grid-row:1/3;align-self:end}
@@ -579,3 +579,38 @@ html:not([lang=ar]) .contact__track span:nth-of-type(2){font-family:var(--serif)
 @media(max-width:900px){html:not([lang=ar]) .hero__title{font-size:clamp(30px,9vw,60px);letter-spacing:-.04em;line-height:.95}}
 html:not([lang=ar]) h2,html:not([lang=ar]) .proj h3,html:not([lang=ar]) .contact__track,html:not([lang=ar]) .do__list b{letter-spacing:-.045em}
 html:not([lang=ar]) .hero__title em{letter-spacing:-.02em}
+
+/* ===== motion + polish pass (Emil Kowalski / Impeccable review) ===== */
+.proj__dim{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none;border-radius:inherit}
+/* section titles no longer outshout the hero headline */
+html:not([lang=ar]) h2{font-size:clamp(26px,4.4vw,72px)}
+html:not([lang=ar]) .proj h3{font-size:clamp(28px,4.2vw,68px)}
+@media(max-width:900px){html:not([lang=ar]) h2{font-size:clamp(26px,7.2vw,40px)}html:not([lang=ar]) .proj h3{font-size:clamp(28px,8vw,40px)}}
+/* if a script ever fails, the loader still gets out of the way */
+.loader{animation:loaderFailsafe .4s 6s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden}}
+/* keyboard focus */
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:999px}
+.proj__media:focus-visible,.proj__link:focus-visible{outline-offset:-3px;border-radius:12px}
+/* project text stays readable over the key art */
+@media(min-width:901px){
+  .proj::before{background:linear-gradient(90deg,rgba(4,5,7,.88) 0%,rgba(4,5,7,.62) 38%,transparent 62%),linear-gradient(0deg,rgba(4,5,7,.8) 0%,transparent 40%)}
+  html[dir=rtl] .proj::before{background:linear-gradient(270deg,rgba(4,5,7,.88) 0%,rgba(4,5,7,.62) 38%,transparent 62%),linear-gradient(0deg,rgba(4,5,7,.8) 0%,transparent 40%)}
+  .proj p{text-shadow:0 1px 12px rgba(0,0,0,.6)}
+}
+/* one section rhythm */
+:root{--sec:clamp(88px,10vw,140px);--ink2:#c9cbcc}
+.work{padding:var(--sec) 0 60px}.more,.skills{padding:var(--sec) 0}
+.journey{padding:var(--sec) var(--pad)}.apps{padding:var(--sec) 0 60px}.hire{padding:var(--sec) 0 80px}
+.sec-head{margin-bottom:clamp(36px,4vw,56px)}
+/* one body grey */
+.hero__lead,.app p,.offer p,.now p:not(.now__h),.proj p,.sec-sub,.chips li,.socials a,.team__list a{color:var(--ink2)}
+/* RTL fixes */
+.term__bar em{margin-left:0;margin-inline-start:auto}
+.team__list a{padding-block:4px;padding-inline:4px 12px;min-height:44px}
+html[dir=rtl] .proj__link i{display:inline-block;transform:scaleX(-1)}
+html[dir=rtl] .proj__link:hover i{transform:scaleX(-1) translate(4px,-4px)}
+/* touch targets */
+.nav__cta{display:inline-flex;align-items:center;min-height:44px}
+/* taste: fewer competing accents */
+.proj__n::before{content:none}

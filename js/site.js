@@ -90,7 +90,7 @@
     }
     const el = t - startT;
     // physics in fixed 16ms steps, so slow devices still settle the name
-    const steps = Math.min(20, Math.max(1, Math.round((t - (frame.last || t - 16)) / 16)));
+    const steps = Math.min(3, Math.max(1, Math.round((t - (frame.last || t - 16)) / 16)));
     frame.last = t;
     // when nobody is touching the hero, a ghost pointer drifts through the name
     const idle = t - lastMove > 2200;
@@ -117,10 +117,13 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    if (!reduce) requestAnimationFrame(frame);
+    if (!reduce && heroOn) requestAnimationFrame(frame); else frame.paused = true;
   }
 
   const hero = $('.hero');
+  // stop drawing the name once the hero is off screen, start again when it returns
+  let heroOn = true;
+  new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; if (heroOn && frame.paused) { frame.paused = false; frame.last = 0; requestAnimationFrame(frame); } }).observe(hero);
   const aim = (x, y) => { const r = canvas.getBoundingClientRect(); mouse.x = x - r.left; mouse.y = y - r.top; lastMove = performance.now(); };
   hero.addEventListener('pointermove', (e) => aim(e.clientX, e.clientY));
   hero.addEventListener('touchstart', (e) => aim(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
@@ -149,8 +152,8 @@
     tl.to('.loader', { yPercent: -100, duration: reduce ? 0.01 : 1, ease: 'expo.inOut' })
       .set('.loader', { display: 'none' })
       // camera push: the moon surface settles in, the astronaut drifts into frame
-      .fromTo('.hero__land', { scale: 1.15, filter: 'brightness(0.55) blur(3px)' }, { scale: 1, filter: 'brightness(1) blur(0px)', duration: reduce ? 0.01 : 2.2, ease: 'power2.out', clearProps: 'filter' }, '-=0.3')
-      .fromTo('.moon.astro', { xPercent: rtl ? -35 : 35, yPercent: 12, rotate: rtl ? -14 : 14, opacity: 0, filter: 'blur(14px)' }, { xPercent: 0, yPercent: 0, rotate: 0, opacity: 1, filter: 'blur(0px)', duration: reduce ? 0.01 : 2.8, ease: 'power3.out', clearProps: 'filter' }, '<0.25')
+      .fromTo('.hero__land', { scale: 1.15, opacity: 0.5 }, { scale: 1, opacity: 1, duration: reduce ? 0.01 : 2.2, ease: 'power2.out' }, '-=0.3')
+      .fromTo('.moon.astro', { xPercent: rtl ? -35 : 35, yPercent: 12, rotate: rtl ? -14 : 14, opacity: 0 }, { xPercent: 0, yPercent: 0, rotate: 0, opacity: 1, duration: reduce ? 0.01 : 2.8, ease: 'power3.out', clearProps: 'filter' }, '<0.25')
       .from('.hero__title .word', { yPercent: 110, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, '<0.5')
       .from('.hero__top .tag, .hero__side > *', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, '-=0.8')
       .from('.nav', { y: -30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.8');
@@ -199,7 +202,7 @@
   // mirror through GSAP (a CSS `scale:-1 1` gets read as scale(-1) and turns the image upside down)
   if (rtl) gsap.set('.hero__land img, .moon.astro img', { scaleX: -1 });
   gsap.to('.hero__land img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
-  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8, onUpdate: (st) => { const a = $('.moon.astro img'); if (a) gsap.set(a, { y: -st.progress * 260, x: (rtl ? -1 : 1) * st.progress * 120, rotate: st.progress * -10 }); } });
+  gsap.to('.moon.astro img', { y: -260, x: (rtl ? -1 : 1) * 120, rotate: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
   gsap.fromTo('.contact__land img', { yPercent: 8, scale: 1.08 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
 
   /* ---------- word reveals ---------- */
@@ -240,11 +243,11 @@
       const show = (n) => {
         if (n === cur) return;
         const prev = imgs[cur], next = imgs[n], down = n > cur; cur = n;
-        if (prev) gsap.to(prev, { xPercent: 60, yPercent: down ? -45 : 45, rotate: down ? 24 : -24, scale: 0.7, autoAlpha: 0, filter: 'blur(10px)', duration: reduce ? 0.01 : 0.75, ease: 'power3.in', overwrite: true });
-        if (next) gsap.fromTo(next, { xPercent: 70, yPercent: down ? 55 : -55, rotate: down ? -20 : 20, scale: 0.75, autoAlpha: 0, filter: 'blur(12px)' },
-          { xPercent: 0, yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: reduce ? 0.01 : 1.1, delay: prev ? 0.35 : 0, ease: 'expo.out', overwrite: true });
+        if (prev) gsap.to(prev, { xPercent: 60, yPercent: down ? -45 : 45, rotate: down ? 24 : -24, scale: 0.7, autoAlpha: 0, duration: reduce ? 0.01 : 0.35, ease: 'power2.out', overwrite: true });
+        if (next) gsap.fromTo(next, { xPercent: 70, yPercent: down ? 55 : -55, rotate: down ? -20 : 20, scale: 0.75, autoAlpha: 0 },
+          { xPercent: 0, yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: reduce ? 0.01 : 0.8, delay: prev ? 0.12 : 0, ease: 'expo.out', overwrite: true });
       };
-      const hide = () => { if (cur < 0) return; gsap.to(imgs[cur], { xPercent: 60, autoAlpha: 0, duration: 0.5, ease: 'power2.in', overwrite: true }); cur = -1; };
+      const hide = () => { if (cur < 0) return; gsap.to(imgs[cur], { xPercent: 60, autoAlpha: 0, duration: 0.35, ease: 'power2.out', overwrite: true }); cur = -1; };
       cards.forEach((c, i) => ScrollTrigger.create({ trigger: c, start: 'top 62%', onEnter: () => show(i), onLeaveBack: () => (i ? show(i - 1) : hide()) }));
       ScrollTrigger.create({ trigger: cards[cards.length - 1], start: 'bottom 40%', onEnter: hide, onLeaveBack: () => show(cards.length - 1) });
       // he also drifts a little with the scroll itself
@@ -269,7 +272,12 @@
     const cards = $$('.proj');
     cards.forEach((c, i) => {
       if (i === cards.length - 1) return;
-      gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: 0.94, filter: 'brightness(0.6)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 45%', end: 'top 96px', scrub: 0.6 } });
+      // dim with a black layer's opacity instead of a filter: no repaint of the whole card
+      let dim = c.querySelector('.proj__dim');
+      if (!dim) { dim = document.createElement('div'); dim.className = 'proj__dim'; c.appendChild(dim); }
+      const st = { trigger: cards[i + 1], start: 'top 45%', end: 'top 96px', scrub: 0.6 };
+      gsap.fromTo(c, { scale: 1 }, { scale: 0.94, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(dim, { opacity: 0 }, { opacity: 0.4, ease: 'none', scrollTrigger: { ...st } });
     });
     // awards: sideways scroll while pinned
     const track = $('.awards__track');
@@ -306,13 +314,10 @@
   });
 
   /* ---------- cards rise in ---------- */
-  gsap.from('.card', { y: 60, opacity: 0, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.cards', start: 'top 80%' } });
-  if ($('.soft')) gsap.from('.soft__item', { y: 50, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '.soft', start: 'top 80%' } });
   gsap.from('.award', { y: 40, opacity: 0, duration: 0.8, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: '.awards', start: 'top 70%' } });
 
   /* ---------- timeline draws itself ---------- */
   gsap.to('.timeline__line span', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true } });
-  $$('.timeline li:not(.timeline__line)').forEach((li) => gsap.from(li, { x: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 85%' } }));
 
   /* ---------- terminal types itself ---------- */
   const term = $('.term__body');
@@ -341,9 +346,10 @@
       c.addEventListener('pointermove', (e) => {
         const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-        c.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateZ(0)`;
+        c._rx((0.5 - y) * 10); c._ry((x - 0.5) * 12);
       });
-      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+      c._rx = gsap.quickTo(c, 'rotationX', { duration: 0.4, ease: 'power3.out' }); c._ry = gsap.quickTo(c, 'rotationY', { duration: 0.4, ease: 'power3.out' });
+      c.addEventListener('pointerleave', () => { c._rx(0); c._ry(0); });
     });
     $$('[data-spot]').forEach((c) => c.addEventListener('pointermove', (e) => {
       const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
@@ -351,7 +357,7 @@
 
     /* magnetic buttons */
     $$('[data-magnetic]').forEach((b) => {
-      const xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1, 0.4)' }), yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1, 0.4)' });
+      const xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1, 0.8)' }), yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1, 0.8)' });
       b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.3); yTo((e.clientY - r.top - r.height / 2) * 0.4); });
       b.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
     });
@@ -426,8 +432,6 @@
       m.innerHTML = '<img src="img/3d/astronaut.webp" alt="">';
       hero.insertBefore(m, hero.querySelector('.hero__glow'));
       if (rtl && window.gsap) gsap.set(m.firstChild, { scaleX: -1 });
-      const lean = () => { m.style.translate = `${tilt.x * 22}px ${tilt.y * 22}px`; requestAnimationFrame(lean); };
-      lean();
     }
 
   })();
@@ -450,7 +454,7 @@
         gsap.to(el, { rotateY: px * max, rotateX: -py * max, transformPerspective: 900, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
         el.style.setProperty('--gx', (px + 0.5) * 100 + '%'); el.style.setProperty('--gy', (py + 0.5) * 100 + '%');
       });
-      el.addEventListener('pointerleave', () => gsap.to(el, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'elastic.out(1, .5)' }));
+      el.addEventListener('pointerleave', () => gsap.to(el, { rotateY: 0, rotateX: 0, duration: 0.5, ease: 'power3.out' }));
     };
     $$('.proj__media').forEach((el) => lean(el, 12));
     $$('.app, .award, .soft__item').forEach((el) => lean(el, 9));
@@ -459,7 +463,8 @@
     addEventListener('deviceorientation', (e) => { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 25)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 25)); });
     if (matchMedia('(hover: none)').matches) {
       const root = document.documentElement; let cx = 0, cy = 0;
-      const tick = () => { cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08; root.style.setProperty('--tx', cx.toFixed(3)); root.style.setProperty('--ty', cy.toFixed(3)); requestAnimationFrame(tick); };
+      let wx = '', wy = '';
+      const tick = () => { cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08; const sx = cx.toFixed(2), sy = cy.toFixed(2); if (sx !== wx) root.style.setProperty('--tx', wx = sx); if (sy !== wy) root.style.setProperty('--ty', wy = sy); requestAnimationFrame(tick); };
       tick();
     }
   })();
