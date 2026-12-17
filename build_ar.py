@@ -249,6 +249,15 @@ AR.update({
     'Bookings, dashboards or an AI assistant.': 'حجوزات، لوحات تحكم، أو مساعد ذكاء اصطناعي.',
 })
 
+AR.update({
+    'Helps high school students choose a major. 1st place in Bedar Incubator.': 'تساعد طلاب الثانوي يختارون تخصصهم. المركز الأول في حاضنة بدار.',
+    '1st place': 'المركز الأول',
+    'Bedar Incubator · 1st place.': 'حاضنة بدار · المركز الأول.',
+    'Bawsala, Qatra team · Bedar Incubator for youth workers': 'بوصلة، فريق قطرة · حاضنة بدار للعاملين مع الشباب',
+    'Four wins,': 'فزت أربع مرات،',
+    'Dec 2026': 'ديسمبر 2026',
+})
+
 def tr_text(m):
     raw = m.group(1); t = raw.strip()
     if t in AR:
